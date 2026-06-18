@@ -10,6 +10,7 @@ import michelangelodicello.dao.PersonaDAO;
 import michelangelodicello.entities.*;
 
 import java.util.Date;
+import java.util.List;
 
 public class Application {
     public static void main(String[] args) {
@@ -26,7 +27,7 @@ public class Application {
             location.setNome("Ippodromo SNAI San Siro");
             location.setCitta("Milano");
 
-            locationDAO.save(location);
+//            locationDAO.save(location);
             System.out.println("Location salvata con successo cn ID: " + location.getId());
 
 
@@ -38,7 +39,7 @@ public class Application {
             evento.setTipoEvento(TipoEvento.PUBBLICO);
             evento.setLocation(location);
 
-            eventoDAO.save(evento);
+//            eventoDAO.save(evento);
             System.out.println("Evento salvato con successo con ID: " + evento.getId());
 
 
@@ -49,7 +50,7 @@ public class Application {
             persona.setDataDiNascita(new Date(95, 4, 15));
             persona.setSesso(Sesso.UOMO);
 
-            personaDAO.save(persona);
+//            personaDAO.save(persona);
             System.out.println("Persona salvata con successo con ID: " + persona.getId());
 
 
@@ -58,12 +59,24 @@ public class Application {
             partecipazione.setEvento(evento);
             partecipazione.setStato(StatoPartecipazione.CONFERMATA);
 
-            partecipazioneDAO.save(partecipazione);
+//            partecipazioneDAO.save(partecipazione);
             System.out.println("Partecipazione creata e registrata con successo con ID: " + partecipazione.getId());
 
 
         } catch (Exception e) {
             System.err.println("--- Si è verificato un errore durante l'esecuzione: ---");
+        }
+
+        try {
+            System.out.println("--- Concerti in streaming ---");
+            List<Concerto> concertiStreaming = eventoDAO.getConcertiInStreaming(true);
+            concertiStreaming.forEach(c -> System.out.println("Titolo: " + c.getTitolo()));
+
+            System.out.println("--- Concerti Rock ---");
+            List<Concerto> concertiRock = eventoDAO.getConcertiPerGenere(GenereConcerto.ROCK);
+            concertiRock.forEach(c -> System.out.println("Titolo: " + c.getTitolo()));
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 }

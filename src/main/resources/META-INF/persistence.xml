@@ -7,6 +7,9 @@
         <class>michelangelodicello.entities.Location</class>
         <class>michelangelodicello.entities.Partecipazione</class>
         <class>michelangelodicello.entities.Persona</class>
+        <class>michelangelodicello.entities.Concerto</class>
+        <class>michelangelodicello.entities.GaraDiAtletica</class>
+        <class>michelangelodicello.entities.PartitaDiCalcio</class>
         <properties>
             <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/be-u1-w3-l3"/>
             <property name="jakarta.persistence.jdbc.user" value="postgres"/>

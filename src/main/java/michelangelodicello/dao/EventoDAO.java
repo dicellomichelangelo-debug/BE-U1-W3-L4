@@ -2,8 +2,12 @@ package michelangelodicello.dao;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
+import jakarta.persistence.TypedQuery;
+import michelangelodicello.entities.Concerto;
 import michelangelodicello.entities.Evento;
+import michelangelodicello.entities.GenereConcerto;
 
+import java.util.List;
 import java.util.UUID;
 
 public class EventoDAO {
@@ -39,5 +43,20 @@ public class EventoDAO {
             if (t.isActive()) t.rollback();
             throw e;
         }
+
     }
+
+    public List<Concerto> getConcertiInStreaming(boolean inStreaming) {
+        TypedQuery<Concerto> query = em.createQuery("SELECT c FROM Concerto c WHERE c.inStreaming = :inStreaming", Concerto.class);
+        query.setParameter("inStreaming", inStreaming);
+        return query.getResultList();
+    }
+
+    public List<Concerto> getConcertiPerGenere(GenereConcerto genere) {
+        TypedQuery<Concerto> query = em.createQuery("SELECT c FROM Concerto c WHERE c.genere = :genere", Concerto.class);
+        query.setParameter("genere", genere);
+        return query.getResultList();
+    }
+
+
 }
