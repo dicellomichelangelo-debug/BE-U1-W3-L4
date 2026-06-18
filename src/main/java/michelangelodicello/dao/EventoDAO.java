@@ -3,10 +3,7 @@ package michelangelodicello.dao;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
 import jakarta.persistence.TypedQuery;
-import michelangelodicello.entities.Concerto;
-import michelangelodicello.entities.Evento;
-import michelangelodicello.entities.GenereConcerto;
-import michelangelodicello.entities.PartitaDiCalcio;
+import michelangelodicello.entities.*;
 
 import java.util.List;
 import java.util.UUID;
@@ -67,5 +64,23 @@ public class EventoDAO {
         return em.createQuery("SELECT p FROM PartitaDiCalcio p WHERE p.squadraVincente = p.squadraOspite", PartitaDiCalcio.class).getResultList();
     }
 
+    public List<PartitaDiCalcio> getPartitePareggiate() {
+        return em.createQuery("SELECT p FROM PartitaDiCalcio p WHERE p.squadraVincente IS NULL", PartitaDiCalcio.class).getResultList();
+    }
 
+    public List<GaraDiAtletica> getGareDiAtleticaPerVincitore(Persona vincitore) {
+        TypedQuery<GaraDiAtletica> query = em.createQuery("SELECT g FROM GaraDiAtletica g WHERE g.vincitore = :vincitore", GaraDiAtletica.class);
+        query.setParameter("vincitore", vincitore);
+        return query.getResultList();
+    }
+
+    public List<GaraDiAtletica> getGareDiAtleticaPerPartecipante(Persona partecipante) {
+        TypedQuery<GaraDiAtletica> query = em.createQuery("SELECT g FROM GaraDiAtletica g WHERE :partecipante MEMBER OF g.atleti", GaraDiAtletica.class);
+        query.setParameter("partecipante", partecipante);
+        return query.getResultList();
+    }
+
+    public List<Evento> getEventiSoldOut() {
+        return em.createQuery("SELECT e FROM Evento e WHERE SIZE(e.partecipazioni) = e.numeroMassimoPartecipanti", Evento.class).getResultList();
+    }
 }

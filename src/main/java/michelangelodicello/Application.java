@@ -70,7 +70,7 @@ public class Application {
             partecipazione.setStato(StatoPartecipazione.CONFERMATA);
             partecipazioneDAO.save(partecipazione);
             System.out.println("Partecipazione creata con successo con ID: " + partecipazione.getId());
-            
+
         } catch (Exception e) {
             System.err.println("--- Si è verificato un errore durante il salvataggio: ---");
             e.printStackTrace();
@@ -92,12 +92,10 @@ public class Application {
             else
                 concertiPop.forEach(c -> System.out.println(" > Trovato: " + c.getTitolo() + " - In Streaming: " + c.isInStreaming()));
 
+
         } catch (Exception e) {
             System.err.println("--- Errore durante l'esecuzione delle Query: ---");
             e.printStackTrace();
-        } finally {
-            em.close();
-            emf.close();
         }
     }
 }
