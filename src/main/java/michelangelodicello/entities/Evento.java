@@ -8,8 +8,8 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "evento")
+@Inheritance(strategy = InheritanceType.JOINED)
 public class Evento {
-
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID id;
@@ -18,17 +18,15 @@ public class Evento {
     @Temporal(TemporalType.DATE)
     private Date dataEvento;
 
-    @Column(name = "descrizione", length = 500)
     private String descrizione;
 
-    @Column(name = "numero_massimo_partipanti")
+    @Column(name = "numero_massimo_particpanti")
     private Integer numeroMassimoPartecipanti;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "tipo_evento")
     private TipoEvento tipoEvento;
 
-    @Column(name = "titolo", nullable = false)
     private String titolo;
 
     @ManyToOne(fetch = FetchType.LAZY)
