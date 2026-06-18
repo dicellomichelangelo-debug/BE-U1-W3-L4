@@ -26,22 +26,34 @@ public class Application {
             Location location = new Location();
             location.setNome("Ippodromo SNAI San Siro");
             location.setCitta("Milano");
+            locationDAO.save(location);
+            System.out.println("Location salvata con successo con ID: " + location.getId());
 
-//            locationDAO.save(location);
-            System.out.println("Location salvata con successo cn ID: " + location.getId());
+            Concerto concertoRock = new Concerto();
+            concertoRock.setTitolo("Summer Rock Festival 2026");
+            concertoRock.setDataEvento(new Date());
+            concertoRock.setDescrizione("Il festival estivo rock più atteso dell'anno.");
+            concertoRock.setNumeroMassimoPartecipanti(5000);
+            concertoRock.setTipoEvento(TipoEvento.PUBBLICO);
+            concertoRock.setLocation(location);
+            concertoRock.setGenere(GenereConcerto.ROCK);
+            concertoRock.setInStreaming(true);
 
+            eventoDAO.save(concertoRock);
+            System.out.println("Concerto Rock salvato con successo con ID: " + concertoRock.getId());
 
-            Evento evento = new Evento();
-            evento.setTitolo("Summer Rock Festival 2026");
-            evento.setDataEvento(new Date());
-            evento.setDescrizione("Il festival estivo più atteso dell'anno sotto le stelle.");
-            evento.setNumeroMassimoPartecipanti(5000);
-            evento.setTipoEvento(TipoEvento.PUBBLICO);
-            evento.setLocation(location);
+            Concerto concertoPop = new Concerto();
+            concertoPop.setTitolo("Pop Stars Night");
+            concertoPop.setDataEvento(new Date());
+            concertoPop.setDescrizione("Serata dedicata alle hit pop.");
+            concertoPop.setNumeroMassimoPartecipanti(2000);
+            concertoPop.setTipoEvento(TipoEvento.PUBBLICO);
+            concertoPop.setLocation(location);
+            concertoPop.setGenere(GenereConcerto.POP);
+            concertoPop.setInStreaming(false);
 
-//            eventoDAO.save(evento);
-            System.out.println("Evento salvato con successo con ID: " + evento.getId());
-
+            eventoDAO.save(concertoPop);
+            System.out.println("Concerto Pop salvato con successo con ID: " + concertoPop.getId());
 
             Persona persona = new Persona();
             persona.setNome("Alessandro");
@@ -49,34 +61,43 @@ public class Application {
             persona.setEmail("alessandro.rossi@email.com");
             persona.setDataDiNascita(new Date(95, 4, 15));
             persona.setSesso(Sesso.UOMO);
-
-//            personaDAO.save(persona);
+            personaDAO.save(persona); // <--- SCOMMENTATO
             System.out.println("Persona salvata con successo con ID: " + persona.getId());
-
 
             Partecipazione partecipazione = new Partecipazione();
             partecipazione.setPersona(persona);
-            partecipazione.setEvento(evento);
+            partecipazione.setEvento(concertoRock);
             partecipazione.setStato(StatoPartecipazione.CONFERMATA);
-
-//            partecipazioneDAO.save(partecipazione);
-            System.out.println("Partecipazione creata e registrata con successo con ID: " + partecipazione.getId());
-
-
+            partecipazioneDAO.save(partecipazione);
+            System.out.println("Partecipazione creata con successo con ID: " + partecipazione.getId());
+            
         } catch (Exception e) {
-            System.err.println("--- Si è verificato un errore durante l'esecuzione: ---");
+            System.err.println("--- Si è verificato un errore durante il salvataggio: ---");
+            e.printStackTrace();
         }
 
         try {
-            System.out.println("--- Concerti in streaming ---");
             List<Concerto> concertiStreaming = eventoDAO.getConcertiInStreaming(true);
-            concertiStreaming.forEach(c -> System.out.println("Titolo: " + c.getTitolo()));
+            if (concertiStreaming.isEmpty()) System.out.println("Nessun concerto in streaming trovato.");
+            else
+                concertiStreaming.forEach(c -> System.out.println(" > Trovato: " + c.getTitolo() + " (Genere: " + c.getGenere() + ")"));
 
-            System.out.println("--- Concerti Rock ---");
             List<Concerto> concertiRock = eventoDAO.getConcertiPerGenere(GenereConcerto.ROCK);
-            concertiRock.forEach(c -> System.out.println("Titolo: " + c.getTitolo()));
+            if (concertiRock.isEmpty()) System.out.println("Nessun concerto Rock trovato.");
+            else
+                concertiRock.forEach(c -> System.out.println(" > Trovato: " + c.getTitolo() + " - In Streaming: " + c.isInStreaming()));
+
+            List<Concerto> concertiPop = eventoDAO.getConcertiPerGenere(GenereConcerto.POP);
+            if (concertiPop.isEmpty()) System.out.println("Nessun concerto Pop trovato.");
+            else
+                concertiPop.forEach(c -> System.out.println(" > Trovato: " + c.getTitolo() + " - In Streaming: " + c.isInStreaming()));
+
         } catch (Exception e) {
+            System.err.println("--- Errore durante l'esecuzione delle Query: ---");
             e.printStackTrace();
+        } finally {
+            em.close();
+            emf.close();
         }
     }
 }

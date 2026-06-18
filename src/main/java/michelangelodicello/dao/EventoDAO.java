@@ -6,6 +6,7 @@ import jakarta.persistence.TypedQuery;
 import michelangelodicello.entities.Concerto;
 import michelangelodicello.entities.Evento;
 import michelangelodicello.entities.GenereConcerto;
+import michelangelodicello.entities.PartitaDiCalcio;
 
 import java.util.List;
 import java.util.UUID;
@@ -56,6 +57,14 @@ public class EventoDAO {
         TypedQuery<Concerto> query = em.createQuery("SELECT c FROM Concerto c WHERE c.genere = :genere", Concerto.class);
         query.setParameter("genere", genere);
         return query.getResultList();
+    }
+
+    public List<PartitaDiCalcio> getPartiteVinteInCasa() {
+        return em.createQuery("SELECT p FROM PartitaDiCalcio p WHERE p.squadraVincente = p.squadraDiCasa", PartitaDiCalcio.class).getResultList();
+    }
+
+    public List<PartitaDiCalcio> getPartiteVinteInTrasferta() {
+        return em.createQuery("SELECT p FROM PartitaDiCalcio p WHERE p.squadraVincente = p.squadraOspite", PartitaDiCalcio.class).getResultList();
     }
 
 

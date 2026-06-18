@@ -20,7 +20,7 @@ public class Evento {
 
     private String descrizione;
 
-    @Column(name = "numero_massimo_particpanti")
+    @Column(name = "numero_massimo_partecipanti")
     private Integer numeroMassimoPartecipanti;
 
     @Enumerated(EnumType.STRING)
